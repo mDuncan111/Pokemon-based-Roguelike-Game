@@ -1,0 +1,24 @@
+COM S 327 – Programming Project 1.10
+
+Single-file implementation: poke327.cpp
+Build: make (requires heap.c, heap.h, -lncurses)
+Database: /share/cs327/pokedex or $HOME/.poke327/pokedex (NOT in source tree)
+
+Key classes: pokemon_t, pc, npc, map, world_t,
+db_pokemon, db_move, db_pokemon_move, db_pokemon_stat, db_pokemon_type
+
+Key functions: generate_pokemon(), core_battle(), calc_battle_damage(),
+get_type_effectiveness(), award_battle_xp(), level_up_pokemon(),
+dijkstra_trainer(), spawn_npcs(), choose_starter()
+
+Features implemented through 1.10:
+- Multi-map world, terrain generation, gate navigation
+- 6 NPC types with Dijkstra pathfinding and turn queues
+- ncurses interface with full keybindings and trainer list
+- CSV parsing and database-driven Pokémon generation
+- Full battle system: Fight/Bag/Run/Switch, accuracy, crits, STAB
+- Type effectiveness with dual-type support and battle messages
+- PokéMart purchases and PokéBuck rewards from trainer battles
+- Pokémon Centers for healing and party management
+- XP and leveling: participating Pokémon gain XP based on defeated
+  Pokémon level and base_experience; level-ups recalculate stats

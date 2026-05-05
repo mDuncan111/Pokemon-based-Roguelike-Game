@@ -1,0 +1,236 @@
+assignment0:
+1/20/2026: Created project structure
+1/21/2026 3:00 pm: Implemented knight’s tour solver
+1/21/2026 6:00 pm: Verified output format and correctness
+
+assignment1.01:
+1/24/2026 3:00 pm: Created project structure
+1/25/2026 1:00 pm: Implemented terrain generation and path logic
+1/25/2026 4:00 pm: Added buildings and regions
+
+assignment1.02:
+1/30/2026 2:00 pm: Created world data structures and initialized world grid
+1/30/2026 4:30 pm: Implemented persistent map storage for generated maps
+1/31/2026 12:00 pm: Added gate alignment between adjacent maps
+2/01/2026 1:30 pm: Added command handling for directional movement
+2/04/2026 6:00 pm: Added world border
+2/10/2026 12:00 pm: Final testing
+
+assignment1.03:
+2/14/2026: 
+- Copied and pasted the 1.02 solutions for 1.03. 
+    I am using the 1.02 solutions for the 1.03 assignment.
+- Started assignment 1.03
+- Created PC datatype with position data
+- Placed PC randomly on road (not in gate)
+
+2026-02-16:
+- Implemented Dijkstra's algorithm for pathfinding
+- Set up priority queue for path calculations
+- Defined movement cost table for all terrain types
+
+2026-02-17:
+- Implemented hiker distance map calculation with hiker_cost() function
+- Implemented rival distance map calculation with rival_cost() function
+- Added distance map display function (2-digit, mod 100, space-separated)
+- Verified all 8-directional movement
+- Testing pathfinding with various PC positions
+- PC now displays as '@' on both map and distance maps
+- Integrated distance map calculation with world navigation
+
+assignment1.04:
+3/02/2026: 
+- Copied and pasted the 1.03 solutions for 1.04. 
+    I am using the 1.03 solutions for the 1.04 assignment.
+- Started assignment 1.04
+3/02/2026: Added npc_type_t enum and npc_t struct with position, direction,
+           and spawn terrain fields
+3/02/2026: Added char_queue_entry_t struct for priority-queue-driven game loop
+3/02/2026: Extended world_t with NPC array, NPC count, and stored distance maps
+3/02/2026: Added pc_cost() and other_cost() movement cost functions
+3/02/2026: Added npc_terrain_cost() dispatcher for all NPC types
+3/02/2026: Implemented spawn_npcs() with guaranteed hiker and rival placement
+3/02/2026: Added --numtrainers command-line switch with default of 10
+3/03/2026: Implemented move_npc() with all 6 NPC behaviors:
+           hiker and rival gradient descent, pacer reversal, wanderer
+           terrain-bounded movement, sentry idle, explorer terrain-crossing
+3/03/2026: Added occupied grid to prevent character overlap
+3/03/2026: Rebuilt print_map() with NPC overlay rendering
+3/03/2026: Implemented priority queue game loop using Fibonacci heap
+3/03/2026: Map redraws after each PC turn with 250ms usleep delay
+
+assignment1.05:
+3/16/2026: Started assignment 1.05
+3/16/2026: Replaced stdio rendering with ncurses; linked -lncurses
+3/16/2026: Added initscr(), cbreak(), noecho(), keypad(), curs_set()
+3/16/2026: Implemented init_colors() with 13 color pairs for terrain and characters
+3/16/2026: Replaced print_map() with render_map() using mvaddch and COLOR_PAIR
+3/16/2026: Added message bar on line 0 and coordinate display on line 22
+3/20/2026: Implemented move_pc() with terrain cost checking and gate blocking
+3/20/2026: Added pc_cost() movement cost function for the player character
+3/20/2026: Implemented full key bindings: numpad, vi keys, rest, quit, trainer list, building enter
+3/20/2026: Added show_trainer_list() with relative NPC positions and arrow-key scrolling
+3/20/2026: Added do_battle() placeholder battle interface (ESC to defeat trainer)
+3/20/2026: Added enter_building() placeholder for Pokemart and Pokemon Center (< to exit)
+3/20/2026: Added defeated field to npc_t; defeated hikers/rivals no longer path to PC
+3/21/2026: Added message field to world_t for top-line status messages
+3/21/2026: PC cannot stand on or enter gates
+3/21/2026: Removed usleep() delay; game now pauses on player input
+3/21/2026: Distance maps regenerate only when PC moves
+
+assignment1.06:
+3/25/2026:
+- Started assignment 1.06 (used my 1.05 solution)
+- Reintroduced world navigation via gates using ncurses interface
+- Implemented PC movement into gates with correct placement in adjacent maps
+- Prevented NPCs from entering gates
+
+3/26/2026:
+- Implemented per-map NPC persistence and turn queues
+- Ensured NPC states and positions persist across map transitions
+- Prevented time progression in inactive maps
+
+3/27/2026:
+- Implemented fly (‘f’) command with coordinate input via ncurses
+- Added validation and placement of PC on valid terrain in destination map
+- Maintained NPC states and queues during fly transitions
+
+3/28/2026:
+- Converted all .c files to .cpp and updated Makefile for C++ compilation
+- Changed major structs (map, world, character, npc, pc) to C++ classes
+- Implemented inheritance hierarchy: character base class with pc and npc derived classes
+
+3/29/2026:
+- Fixed compilation and linking issues with C++ and ncurses
+- Verified functionality on pyrite environment
+- Final testing of map transitions, fly command, and NPC persistence
+
+assignment1.07:
+4/02/2026:
+- Started assignment 1.07 (used my 1.06 solution)
+- Implemented database path search in /share/cs327/ and $HOME/.poke327/
+- Added optional third database lookup location (not under source tree)
+- Implemented command-line argument parsing for CSV selection mode
+
+4/03/2026:
+- Created C++ classes for all required CSV files:
+  pokemon, moves, pokemon_moves, pokemon_species, experience,
+  type_names, pokemon_stats, stats, pokemon_types
+- Implemented CSV parsing logic using file streams and string processing
+- Added handling for empty fields using INT_MAX placeholder
+
+4/04/2026:
+- Implemented filtering for type_names.csv to include only English entries
+- Added formatted output of parsed CSV data to standard output
+- Ensured INT_MAX values are not printed in output
+- Bypassed ncurses/game loop when running in CSV parsing mode
+
+4/05/2026:
+- Verified database loading from both required locations
+- Ensured database is NOT included in submission directory
+- Final testing of all CSV parsing modes
+- Verified compilation and execution on pyrite environment
+
+
+assignment1.08:
+4/13/2026:
+- Started assignment 1.08 (used my 1.07 solution)
+- Added load_database() to load pokemon, moves, pokemon_moves, and
+  pokemon_stats CSVs at game startup before world generation
+- Built hash-map indexes (g_levelup_moves_idx, g_move_id_to_idx,
+  g_poke_stat_idx) for O(1) lookup during Pokemon generation
+- Added pokemon_t class with species_idx, level, ivs[6], stats[6],
+  move_idx[2], num_moves, is_shiny, and gender fields
+- Added std::vector<pokemon_t> party member to pc and npc classes
+- Implemented generate_pokemon(species_idx, level) with IV generation
+  [0,15], HP and other-stat formulas, and level-up move selection
+- Implemented generate_random_pokemon_for_dist(d) using Manhattan
+  distance level-range rules from the specification
+- Implemented choose_starter(): displays 3 random level-1 Pokemon with
+  full stats and moves; PC picks one which is added to their party
+- Wild encounter system: 10% chance per step into tall grass triggers
+  wild_encounter(), displaying the Pokemon's full details as a placeholder
+- Updated spawn_npcs(): each NPC receives 1-6 Pokemon (60% chain
+  probability) generated for the map's Manhattan distance
+- Updated do_battle() to display the NPC's full party (name, level,
+  gender, shiny status, all 6 stats, and known moves) and the PC's
+  lead Pokemon for TA verification
+- Added print_pokemon_info() helper used by starter, wild encounter,
+  and battle screens
+- Shiny Pokemon generated with 1/8192 probability; marked [SHINY!]
+  on all display screens
+
+assignment1.09:
+
+4/18/2026:
+
+Started assignment 1.09 (used my 1.08 solution)
+Replaced placeholder battle screen with full turn-based battle interface
+Added battle menu options: Fight, Bag, Run, and Pokemon
+Implemented separate trainer battle and wild battle flows
+
+4/19/2026:
+
+Implemented move selection menu for active Pokemon
+Added NPC battle AI using random legal move selection
+Implemented move priority and speed-based turn order
+Added random tie-breaking when priority and speed are equal
+Prevented fainted or captured Pokemon from acting that turn
+
+4/20/2026:
+
+Implemented move accuracy checks using move accuracy values
+Added damage formula using level, power, attack, defense, critical,
+random modifier, STAB, and type multiplier
+Added minimum damage safeguard for zero-power or weak attacks
+Implemented critical hit chance using base speed threshold
+Added HP reduction and fainting logic
+
+4/21/2026:
+
+Added item inventory: potions, revives, and Pokeballs
+Implemented potion healing up to max HP
+Implemented revive restoring fainted Pokemon to half HP
+Implemented Pokeball capture for wild encounters
+Wild Pokemon flees if party is already full
+
+4/21/2026:
+
+Implemented Run option for wild battles with escape chance
+Disabled fleeing from trainer battles
+Added Pokemon switching during battle (usable Pokemon only)
+Added Pokemon Center full-party healing
+Added Pokemart item restocking
+Implemented outside-battle bag access with B command
+Final testing on pyrite environment
+
+assignment1.10:
+4/25/2026: Added type_chart[18][18] static float table (Gen 6+ matchups)
+4/25/2026: Added get_type_effectiveness() computing combined multiplier
+           for dual-typed defenders by multiplying both chart values
+4/25/2026: Updated calc_battle_damage() to use real type effectiveness;
+           added out_type_eff output parameter for battle messages
+4/25/2026: Immunity (type_eff == 0.0) returns 0 damage; min-1 rule
+           does not apply to immune matchups
+4/25/2026: Added effectiveness messages in battle:
+           "It's super effective!" (>=2x), "It's not very effective..." (<=0.5x),
+           "It has no effect!" (immune)
+4/26/2026:
+- Implemented trainer PokéBuck reward system
+  (rand() % 100 per defeated Pokémon on opposing team)
+- Added PokéMart pricing (100 PokéBucks for potions, revives, Pokéballs)
+
+4/26/2026:
+- Implemented battle participation tracking for Pokémon
+- Added base_experience lookup from pokemon_species database
+- Implemented award_battle_xp() after enemy Pokémon faints
+  XP gained = enemy_level * enemy_base_experience
+- Loaded experience.csv growth table for level thresholds
+
+4/27/2026:
+- Implemented level_up_pokemon() loop supporting multi-level gains
+- Added stat recalculation on level-up using existing stat formulas
+- HP increases preserve current HP proportion after leveling
+- Added battle messages for XP gain and level-ups, and XP bar
+- Final testing of type effectiveness, PokéBucks, and XP/leveling
+  on pyrite environment
